@@ -25,14 +25,20 @@ jobs:
       - name: Unzip and verify
         run: mkdir -p _site && unzip -q AC_Digital_Publishing_Studio_V8.zip -d _site && test -f _site/index.html
 
+      - name: Refresh public book chart catalog if present
+        run: |
+          if [ -f _site/discover/build_catalog.py ]; then
+            python3 _site/discover/build_catalog.py
+          fi
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: "_site"
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4  
