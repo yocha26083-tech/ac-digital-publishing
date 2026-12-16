@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/publish-v8.yml'
       - 'AC_Digital_Publishing_Studio_V8.zip'
+  schedule:
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
@@ -41,4 +43,4 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4  
+        uses: actions/deploy-pages@v4 
